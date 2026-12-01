@@ -160,7 +160,7 @@ const paso = p => p.granel ? 0.5 : 1;
 const QS = new URLSearchParams(location.search);
 const NUBE = QS.get('t') && /^[\w-]{20,}$/.test(QS.get('t')) ? 'https://script.google.com/macros/s/' + QS.get('t') + '/exec'
   : (/^http:\/\/localhost:\d+\/exec$/.test(QS.get('s') || '') ? QS.get('s') : null);
-const urlFoto = img => img.startsWith('g:') ? 'https://lh3.googleusercontent.com/d/' + img.slice(2) + '=w240' : 'imagenes/' + img;
+const urlFoto = img => img.startsWith('g:') ? 'https://lh3.googleusercontent.com/d/' + img.slice(2) + '=w240' : /^https:\/\//.test(img) ? img : 'imagenes/' + img;
 
 async function cargar() {
   try {
